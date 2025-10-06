@@ -1,0 +1,51 @@
+<div class="products-page">
+  <header class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Our Products</h1>
+        <p>Discover amazing products tailored for you</p>
+      </div>
+      <div class="header-right">
+        <div class="user-info">
+          <div class="user-avatar">
+            {{ currentUser.charAt(0).toUpperCase() }}
+          </div>
+          <span class="user-name">{{ currentUser }}</span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 3H16C16.5304 3 17.0391 3.21071 17.4142 3.58579C17.7893 3.96086 18 4.46957 18 5V15C18 15.5304 17.7893 16.0391 17.4142 16.4142C17.0391 16.7893 16.5304 17 16 17H13M7 13L3 9M3 9L7 5M3 9H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="products-container">
+    <div class="loading-state" *ngIf="productState?.isLoading">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+
+    <div class="error-state" *ngIf="productState?.error && !productState?.isLoading">
+      <div class="error-icon">⚠️</div>
+      <h3>Failed to Load Products</h3>
+      <p>{{ productState!.error }}</p>
+      <button class="btn-retry" (click)="loadProducts()">Try Again</button>
+    </div>
+
+    <div class="products-grid" *ngIf="!productState?.isLoading && !productState?.error && productState?.products">
+      <app-product-card
+        *ngFor="let product of productState!.products"
+        [product]="product"
+      ></app-product-card>
+    </div>
+
+    <div class="empty-state" *ngIf="!productState?.isLoading && !productState?.error && productState?.products?.length === 0">
+      <div class="empty-icon">📦</div>
+      <h3>No Products Available</h3>
+      <p>Check back later for new products</p>
+    </div>
+  </main>
+</div>
